@@ -20,3 +20,4 @@ An interactive, web-based 3D digital Vesak experience designed to bring the trad
 
 1. Clone the repository:
    ```bash
+   git clone (https://github.com/TashilaDilshanK/digital-vesak.git)
