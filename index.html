@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඩිජිටල් වෙසක් කලාපය</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #080d1e; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #intro-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(8, 13, 30, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            transition: opacity 0.8s ease;
+        }
+
+        .sannasa {
+            background: rgba(10, 17, 40, 0.9);
+            border: 4px solid #b38600;
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 0 30px #b38600;
+            max-width: 600px;
+        }
+
+        .sannasa h1 {
+            color: #ffcc00;
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px #ffaa00;
+        }
+
+        .sannasa p {
+            color: #e0e0e0;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #b38600, #ffcc00);
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #000;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffcc00;
+        }
+
+        #ui-overlay {
+            display: none;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .btn-small {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 10px 20px;
+            margin-right: 10px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+
+        .btn-small:hover {
+            background: rgba(255, 255, 255, 0.8);
+            color: #000;
+        }
+
+        #three-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: none;
+        }
+
+        #css-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            background-color: #080d1e; 
+            perspective: 1200px;
+        }
+
+        .scene {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .css-lantern {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: spinLantern 15s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1); 
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.5);
+            animation: glowingLights 6s infinite alternate;
+        }
+
+        .front  { transform: translateZ(100px); }
+        .back   { transform: rotateY(180deg) translateZ(100px); }
+        .right  { transform: rotateY(90deg) translateZ(100px); }
+        .left   { transform: rotateY(-90deg) translateZ(100px); }
+        .top    { transform: rotateX(90deg) translateZ(100px); }
+        .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+        @keyframes spinLantern {
+            0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            33%  { transform: rotateX(120deg) rotateY(240deg) rotateZ(90deg); }
+            66%  { transform: rotateX(240deg) rotateY(120deg) rotateZ(270deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        @keyframes glowingLights {
+            0%   { box-shadow: 0 0 50px #ff0055, inset 0 0 50px #ff0055; border-color: #ff0055; background: rgba(255, 0, 85, 0.2); }
+            25%  { box-shadow: 0 0 50px #00ffcc, inset 0 0 50px #00ffcc; border-color: #00ffcc; background: rgba(0, 255, 204, 0.2); }
+            50%  { box-shadow: 0 0 50px #ffcc00, inset 0 0 50px #ffcc00; border-color: #ffcc00; background: rgba(255, 204, 0, 0.2); }
+            75%  { box-shadow: 0 0 50px #33cc33, inset 0 0 50px #33cc33; border-color: #33cc33; background: rgba(51, 204, 51, 0.2); }
+            100% { box-shadow: 0 0 50px #aa00ff, inset 0 0 50px #aa00ff; border-color: #aa00ff; background: rgba(170, 0, 255, 0.2); }
+        }
+
+        .orbit-path {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: orbitMotion 8s infinite linear;
+        }
+
+        @keyframes orbitMotion {
+            0% { transform: rotateY(0deg) rotateZ(15deg); }
+            100% { transform: rotateY(360deg) rotateZ(15deg); }
+        }
+
+        .bucket {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            top: 40px;
+            left: 60px;
+            transform-style: preserve-3d;
+            animation: bucketSpin 4s infinite linear;
+        }
+
+        @keyframes bucketSpin {
+            0% { transform: translateZ(280px) rotateY(0deg); }
+            100% { transform: translateZ(280px) rotateY(-360deg); } 
+        }
+
+        .b-face {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            background: repeating-linear-gradient(
+                0deg, 
+                rgba(255, 150, 0, 0.8), 
+                rgba(255, 150, 0, 0.8) 10px, 
+                rgba(255, 50, 0, 0.7) 10px, 
+                rgba(255, 50, 0, 0.7) 20px
+            );
+            border: 2px solid #555;
+            box-shadow: 0 0 20px #ffaa00;
+        }
+
+        .b-front  { transform: rotateY(0deg) translateZ(69px); }
+        .b-right1 { transform: rotateY(60deg) translateZ(69px); }
+        .b-right2 { transform: rotateY(120deg) translateZ(69px); }
+        .b-back   { transform: rotateY(180deg) translateZ(69px); }
+        .b-left2  { transform: rotateY(240deg) translateZ(69px); }
+        .b-left1  { transform: rotateY(300deg) translateZ(69px); }
+
+        .b-ring {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border: 6px solid #222;
+            border-radius: 50%;
+            left: -30px; 
+            box-shadow: 0 0 10px #000;
+        }
+
+        .ring-top { transform: rotateX(90deg) translateZ(60px); }
+        .ring-bottom { transform: rotateX(90deg) translateZ(-60px); }
+
+    </style>
+</head>
+<body>
+
+    <audio id="thorana-audio" loop>
+        <source src="thorana_track.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bucket-audio" loop>
+        <source src="bucket_track.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="intro-screen">
+        <div class="sannasa">
+            <h1>ඩිජිටල් වෙසක් කලාපය</h1>
+            <p>සාම්ප්‍රදායික වෙසක් කූඩුවේ අසිරිය ඩිජිටල් අවකාශයෙන් විඳගන්න. පහත බොත්තම් මගින් අපගේ නිර්මාණ වෙත පිවිසෙන්න.</p>
+            <button class="btn" onclick="openScene('thorana')">දැවැන්ත ඩිජිටල් තොරණ</button>
+            <button class="btn" onclick="openScene('bucket')">කැරකෙන බකට් කූඩුව</button>
+        </div>
+    </div>
+
+    <div id="ui-overlay">
+        <button class="btn-small" onclick="closeScene()">&#8592; ආපසු මෙනුවට</button>
+        <button class="btn-small" id="toggle-btn" onclick="toggleScene()">බකට් කූඩුව බලන්න</button>
+    </div>
+
+    <div id="three-container"></div>
+
+    <div id="css-container">
+        <div class="scene">
+            <div class="css-lantern">
+                <div class="face front">☸</div>
+                <div class="face back">☸</div>
+                <div class="face right">☸</div>
+                <div class="face left">☸</div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+            <div class="orbit-path">
+                <div class="bucket">
+                    <div class="b-face b-front"></div>
+                    <div class="b-face b-right1"></div>
+                    <div class="b-face b-right2"></div>
+                    <div class="b-face b-back"></div>
+                    <div class="b-face b-left2"></div>
+                    <div class="b-face b-left1"></div>
+                    <div class="b-ring ring-top"></div>
+                    <div class="b-ring ring-bottom"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        let currentView = 'none';
+        
+        // Audio Elements
+        const tAudio = document.getElementById('thorana-audio');
+        const bAudio = document.getElementById('bucket-audio');
+
+        function openScene(type) {
+            document.getElementById('intro-screen').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('intro-screen').style.display = 'none';
+                document.getElementById('ui-overlay').style.display = 'block';
+                
+                if(type === 'thorana') {
+                    showThorana();
+                } else if(type === 'bucket') {
+                    showBucket();
+                }
+            }, 800);
+        }
+
+        function showThorana() {
+            currentView = 'thorana';
+            document.getElementById('three-container').style.display = 'block';
+            document.getElementById('css-container').style.display = 'none';
+            document.getElementById('toggle-btn').innerText = 'කැරකෙන බකට් කූඩුව බලන්න';
+            
+            tAudio.play().catch(e => console.log("Audio play blocked:", e));
+            bAudio.pause();
+        }
+
+        function showBucket() {
+            currentView = 'bucket';
+            document.getElementById('three-container').style.display = 'none';
+            document.getElementById('css-container').style.display = 'flex';
+            document.getElementById('toggle-btn').innerText = 'දැවැන්ත තොරණ බලන්න';
+
+            bAudio.play().catch(e => console.log("Audio play blocked:", e));
+            tAudio.pause();
+        }
+
+        function toggleScene() {
+            if(currentView === 'thorana') {
+                showBucket();
+            } else {
+                showThorana();
+            }
+        }
+
+        function closeScene() {
+            currentView = 'none';
+            document.getElementById('ui-overlay').style.display = 'none';
+            document.getElementById('three-container').style.display = 'none';
+            document.getElementById('css-container').style.display = 'none';
+            
+            tAudio.pause();
+            bAudio.pause();
+            tAudio.currentTime = 0;
+            bAudio.currentTime = 0;
+
+            const intro = document.getElementById('intro-screen');
+            intro.style.display = 'flex';
+            
+            setTimeout(() => {
+                intro.style.opacity = '1';
+            }, 50);
+        }
+        // Three.js
+        const threeContainer = document.getElementById('three-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#080d1e'); 
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 55; 
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        threeContainer.appendChild(renderer.domElement); 
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+
+        function createCarvingTexture(type) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512; canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'; ctx.fillRect(0, 0, 512, 512);
+            ctx.fillStyle = '#b38600'; ctx.strokeStyle = '#b38600'; ctx.lineWidth = 15;
+            
+            if(type === 'chakra') {
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'bold 350px Arial'; ctx.fillText('☸', 256, 276);
+            } else if(type === 'stupa') {
+                ctx.fillRect(156, 400, 200, 30); ctx.fillRect(176, 370, 160, 30); 
+                ctx.beginPath(); ctx.arc(256, 370, 80, Math.PI, 0); ctx.fill(); 
+                ctx.fillRect(236, 250, 40, 40); 
+                ctx.beginPath(); ctx.moveTo(236, 250); ctx.lineTo(276, 250); ctx.lineTo(256, 80); ctx.fill();
+            } else if(type === 'lotus') {
+                ctx.beginPath(); ctx.fillStyle = '#b38600';
+                ctx.ellipse(256, 250, 40, 100, 0, 0, 2 * Math.PI); ctx.fill();
+                ctx.ellipse(216, 270, 40, 90, -Math.PI / 6, 0, 2 * Math.PI); ctx.fill();
+                ctx.ellipse(186, 310, 40, 80, -Math.PI / 3, 0, 2 * Math.PI); ctx.fill();
+                ctx.ellipse(296, 270, 40, 90, Math.PI / 6, 0, 2 * Math.PI); ctx.fill();
+                ctx.ellipse(326, 310, 40, 80, Math.PI / 3, 0, 2 * Math.PI); ctx.fill();
+                ctx.fillRect(246, 350, 20, 150);
+            }
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        const texHexChakra = createCarvingTexture('chakra'); texHexChakra.wrapS = THREE.RepeatWrapping; texHexChakra.repeat.set(6, 1);
+        const texPentChakra = createCarvingTexture('chakra'); texPentChakra.wrapS = THREE.RepeatWrapping; texPentChakra.repeat.set(5, 1);
+        const texStupa = createCarvingTexture('stupa'); 
+        const texOctLotus = createCarvingTexture('lotus');
+
+        const neonMats = Array.from({length: 6}, () => new THREE.MeshStandardMaterial({ wireframe: true, transparent: true, opacity: 0.9 }));
+        const outerMats = Array.from({length: 5}, () => new THREE.MeshStandardMaterial({ wireframe: true, transparent: true, opacity: 0.9 }));
+
+        const plainPaper = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.2, side: THREE.DoubleSide });
+        const hexCarvingMat = new THREE.MeshStandardMaterial({ map: texHexChakra, transparent: true, opacity: 0.8, side: THREE.DoubleSide });
+        const pentCarvingMat = new THREE.MeshStandardMaterial({ map: texPentChakra, transparent: true, opacity: 0.8, side: THREE.DoubleSide });
+        const boxCarvingMat = new THREE.MeshStandardMaterial({ map: texStupa, transparent: true, opacity: 0.8, side: THREE.DoubleSide });
+        const octCarvingMat = new THREE.MeshStandardMaterial({ map: texOctLotus, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+        const linkMat = new THREE.MeshStandardMaterial({ color: 0xaaaaaa, transparent: true, opacity: 0.6 }); 
+
+        const geometryTop = new THREE.CylinderGeometry(9, 6, 1, 6);
+        const geometryBot = new THREE.CylinderGeometry(7, 6, 1, 6);
+        const pentagonGeometry = new THREE.CylinderGeometry(7, 7, 0.5, 5);
+        const lowerBoxGeom = new THREE.BoxGeometry(2.5, 9, 2.5);
+        const upperBoxGeom = new THREE.BoxGeometry(2.5, 10, 2.5);
+        const armGeom = new THREE.BoxGeometry(0.5, 0.5, 8); 
+        const mainOctGeom = new THREE.OctahedronGeometry(2); 
+        const smallOctGeom = new THREE.OctahedronGeometry(0.8); 
+        const hangingCubeGeom = new THREE.BoxGeometry(0.6, 0.6, 0.6);
+        const threadGeom = new THREE.CylinderGeometry(0.03, 0.03, 4.8, 4); 
+        const spokeGeom = new THREE.CylinderGeometry(0.05, 0.05, 4, 8); 
+
+        const orbitingGroups = []; const rotatingArmsAndOcts = []; const rotatingBabies = []; const tassels = []; 
+
+        const topLight = new THREE.PointLight(0xffffff, 3, 30);
+        const upperBoxLight = new THREE.PointLight(0xffffff, 2.5, 20); 
+        const middleLight = new THREE.PointLight(0xffffff, 3, 30);
+        const lowerBoxLight = new THREE.PointLight(0xffffff, 2.5, 20); 
+        const bottomLight = new THREE.PointLight(0xffffff, 3, 30);
+
+        const mainLights = [
+            { light: topLight, maxIntensity: 3 }, { light: upperBoxLight, maxIntensity: 2.5 },
+            { light: middleLight, maxIntensity: 3 }, { light: lowerBoxLight, maxIntensity: 2.5 },
+            { light: bottomLight, maxIntensity: 3 }
+        ];
+
+        const topGroup = new THREE.Group();
+        topGroup.add(new THREE.Mesh(geometryTop, hexCarvingMat)); topGroup.add(new THREE.Mesh(geometryTop, neonMats[0])); topGroup.add(topLight); 
+        topGroup.position.y = 10; topGroup.rotation.x = Math.PI / 20; 
+
+        for(let i = 0; i < 6; i++) {
+            const angle = (i / 6) * Math.PI * 2;
+            const tasselGroup = new THREE.Group();
+            tasselGroup.position.set(Math.sin(angle) * 6, -0.5, Math.cos(angle) * 6); 
+            const thread = new THREE.Mesh(threadGeom, linkMat); thread.position.y = -2.4; tasselGroup.add(thread);
+            for(let j = 0; j < 4; j++) {
+                const cube = new THREE.Mesh(hangingCubeGeom, neonMats[5]); cube.position.y = -(j * 1.2) - 0.6; tasselGroup.add(cube);
+            }
+            topGroup.add(tasselGroup); tassels.push({ mesh: tasselGroup, delay: i * 0.5 });
+        }
+        scene.add(topGroup);
+
+        const upperBoxGroup = new THREE.Group();
+        upperBoxGroup.add(new THREE.Mesh(upperBoxGeom, boxCarvingMat)); upperBoxGroup.add(new THREE.Mesh(upperBoxGeom, neonMats[3])); upperBoxGroup.add(upperBoxLight); 
+        upperBoxGroup.position.y = 5; scene.add(upperBoxGroup);
+
+        const middlePentagon = new THREE.Group();
+        middlePentagon.add(new THREE.Mesh(pentagonGeometry, pentCarvingMat)); middlePentagon.add(new THREE.Mesh(pentagonGeometry, neonMats[2])); middlePentagon.add(middleLight); 
+        middlePentagon.position.set(0, 0, -0.5); middlePentagon.rotation.x = Math.PI / 10; 
+
+        for(let i = 0; i < 5; i++) {
+            const angle = (i / 5) * Math.PI * 2;
+            const armGroup = new THREE.Group(); armGroup.rotation.y = angle; 
+            const arm = new THREE.Mesh(armGeom, plainPaper); arm.add(new THREE.Mesh(armGeom, outerMats[i])); 
+            const armLight = new THREE.PointLight(0xffffff, 1, 15); arm.add(armLight); arm.position.set(0, 0, 11); 
+            const mainOctGroup = new THREE.Group(); mainOctGroup.position.set(0, 0, 15); 
+            const mainOct = new THREE.Mesh(mainOctGeom, octCarvingMat); mainOct.add(new THREE.Mesh(mainOctGeom, outerMats[i])); 
+            const octLight = new THREE.PointLight(0xffffff, 1.5, 15); mainOct.add(octLight); mainOct.position.y = -2; mainOctGroup.add(mainOct);
+            rotatingArmsAndOcts.push({ octGroup: mainOctGroup, octLight: octLight, armLight: armLight }); 
+
+            const orbitGroup = new THREE.Group(); orbitGroup.position.y = -2; 
+            for(let j = 0; j < 4; j++) {
+                const babyPivot = new THREE.Group(); orbitGroup.add(babyPivot); babyPivot.rotation.y = (j / 4) * Math.PI * 2;
+                const spoke = new THREE.Mesh(spokeGeom, linkMat); spoke.rotation.x = Math.PI / 2; spoke.position.z = 2; babyPivot.add(spoke);
+                const smallOct = new THREE.Mesh(smallOctGeom, plainPaper); smallOct.add(new THREE.Mesh(smallOctGeom, outerMats[i])); smallOct.position.z = 4; 
+                babyPivot.add(smallOct); rotatingBabies.push(smallOct);
+            }
+            mainOctGroup.add(orbitGroup); orbitingGroups.push(orbitGroup); 
+            armGroup.add(arm); armGroup.add(mainOctGroup); middlePentagon.add(armGroup); 
+        }
+        scene.add(middlePentagon);
+
+        const lowerBoxGroup = new THREE.Group();
+        lowerBoxGroup.add(new THREE.Mesh(lowerBoxGeom, boxCarvingMat)); lowerBoxGroup.add(new THREE.Mesh(lowerBoxGeom, neonMats[4])); lowerBoxGroup.add(lowerBoxLight); 
+        lowerBoxGroup.position.y = -4.5; scene.add(lowerBoxGroup);
+
+        const bottomGroup = new THREE.Group();
+        bottomGroup.add(new THREE.Mesh(geometryBot, hexCarvingMat)); bottomGroup.add(new THREE.Mesh(geometryBot, neonMats[1])); bottomGroup.add(bottomLight); 
+        bottomGroup.position.y = -9; bottomGroup.rotation.x = Math.PI / 9; scene.add(bottomGroup);
+
+        const patterns = [
+            [0x0000ff, 0xffff00, 0xff0000, 0xffffff, 0xff8800, 0x00aaff], [0x00ffff, 0x0088ff, 0x0000ff, 0x00ff88, 0x88ffff, 0x00aaff], 
+            [0xff0000, 0xff5500, 0xffaa00, 0xffff00, 0xff0055, 0xff3300], [0x00ff00, 0x55ff00, 0xaaff00, 0x00ff55, 0x00ffaa, 0x88ff55], 
+            [0xaa00ff, 0xff00ff, 0x5500ff, 0xff00aa, 0xcc00ff, 0x8800ff], [0xff0000, 0xff8800, 0xffff00, 0x00ff00, 0x0000ff, 0x4b0082], 
+            [0xffd700, 0xffffff, 0xffe4b5, 0xffffff, 0xffd700, 0xffcc00]  
+        ];
+
+        let currentPattern = 0; let nextPattern = 1; let transitionProgress = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            if (threeContainer.style.display === 'block') {
+                const time = Date.now() * 0.003; 
+                const colorTime = Date.now() * 0.0003; 
+
+                transitionProgress += 0.0015; 
+                if (transitionProgress >= 1) {
+                    transitionProgress = 0;
+                    currentPattern = nextPattern;
+                    nextPattern = (nextPattern + 1) % patterns.length; 
+                }
+
+                for(let k = 0; k < 6; k++) {
+                    const currentColor = new THREE.Color(patterns[currentPattern][k]);
+                    const nextColor = new THREE.Color(patterns[nextPattern][k]);
+                    neonMats[k].color.lerpColors(currentColor, nextColor, transitionProgress);
+                    neonMats[k].emissive.copy(neonMats[k].color);
+                }
+
+                topLight.color.copy(neonMats[0].color); bottomLight.color.copy(neonMats[1].color);
+                middleLight.color.copy(neonMats[2].color); upperBoxLight.color.copy(neonMats[3].color);
+                lowerBoxLight.color.copy(neonMats[4].color);
+
+                for (let i = 0; i < 5; i++) {
+                    const outerHue = (colorTime * 2 + i * 0.2) % 1; 
+                    outerMats[i].color.setHSL(outerHue, 1, 0.5); outerMats[i].emissive.copy(outerMats[i].color);
+                }
+
+                const flashTimer = Math.floor(Date.now() / 800); 
+                const activeLightIndex = flashTimer % mainLights.length; 
+                mainLights.forEach((item, index) => { item.light.intensity = (index === activeLightIndex) ? item.maxIntensity : 0.3; });
+
+                topGroup.rotation.y += 0.008; middlePentagon.rotation.y -= 0.005; bottomGroup.rotation.y += 0.01;
+                upperBoxGroup.rotation.y -= 0.02; lowerBoxGroup.rotation.y += 0.02; 
+
+                rotatingArmsAndOcts.forEach((item, index) => { 
+                    item.octGroup.rotation.y -= 0.03; 
+                    item.octLight.color.copy(outerMats[index].color); item.armLight.color.copy(outerMats[index].color);
+                });
+                
+                orbitingGroups.forEach(orbit => { orbit.rotation.y -= 0.05; });
+                rotatingBabies.forEach(baby => { baby.rotation.x -= 0.002; baby.rotation.z += 0.002; });
+
+                tassels.forEach(item => {
+                    item.mesh.rotation.x = Math.sin(time + item.delay) * 0.2; item.mesh.rotation.z = Math.cos(time + item.delay) * 0.1;
+                });
+
+                controls.update();
+                renderer.render(scene, camera);
+            }
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ඩිජිටල් වෙසක් කූඩුව සහ කැරකෙන බකට් කූඩුව</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #050505; 
+            perspective: 1200px;
+            overflow: hidden;
+        }
+
+        .scene {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .lantern {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: spinLantern 15s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1); 
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.5);
+            animation: glowingLights 6s infinite alternate;
+        }
+
+        .front  { transform: translateZ(100px); }
+        .back   { transform: rotateY(180deg) translateZ(100px); }
+        .right  { transform: rotateY(90deg) translateZ(100px); }
+        .left   { transform: rotateY(-90deg) translateZ(100px); }
+        .top    { transform: rotateX(90deg) translateZ(100px); }
+        .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+        @keyframes spinLantern {
+            0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            33%  { transform: rotateX(120deg) rotateY(240deg) rotateZ(90deg); }
+            66%  { transform: rotateX(240deg) rotateY(120deg) rotateZ(270deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        @keyframes glowingLights {
+            0%   { box-shadow: 0 0 50px #ff0055, inset 0 0 50px #ff0055; border-color: #ff0055; background: rgba(255, 0, 85, 0.2); }
+            25%  { box-shadow: 0 0 50px #00ffcc, inset 0 0 50px #00ffcc; border-color: #00ffcc; background: rgba(0, 255, 204, 0.2); }
+            50%  { box-shadow: 0 0 50px #ffcc00, inset 0 0 50px #ffcc00; border-color: #ffcc00; background: rgba(255, 204, 0, 0.2); }
+            75%  { box-shadow: 0 0 50px #33cc33, inset 0 0 50px #33cc33; border-color: #33cc33; background: rgba(51, 204, 51, 0.2); }
+            100% { box-shadow: 0 0 50px #aa00ff, inset 0 0 50px #aa00ff; border-color: #aa00ff; background: rgba(170, 0, 255, 0.2); }
+        }
+
+        .orbit-path {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: orbitMotion 8s infinite linear;
+        }
+
+        @keyframes orbitMotion {
+            0% { transform: rotateY(0deg) rotateZ(15deg); }
+            100% { transform: rotateY(360deg) rotateZ(15deg); }
+        }
+
+        .bucket {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            top: 40px;
+            left: 60px;
+            transform-style: preserve-3d;
+            animation: bucketSpin 4s infinite linear;
+        }
+
+        @keyframes bucketSpin {
+            0% { transform: translateZ(280px) rotateY(0deg); }
+            100% { transform: translateZ(280px) rotateY(-360deg); }
+        }
+
+        .b-face {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            background: repeating-linear-gradient(
+                0deg, 
+                rgba(255, 150, 0, 0.8), 
+                rgba(255, 150, 0, 0.8) 10px, 
+                rgba(255, 50, 0, 0.7) 10px, 
+                rgba(255, 50, 0, 0.7) 20px
+            );
+            border: 2px solid #555;
+            box-shadow: 0 0 20px #ffaa00;
+        }
+
+        .b-front  { transform: rotateY(0deg) translateZ(69px); }
+        .b-right1 { transform: rotateY(60deg) translateZ(69px); }
+        .b-right2 { transform: rotateY(120deg) translateZ(69px); }
+        .b-back   { transform: rotateY(180deg) translateZ(69px); }
+        .b-left2  { transform: rotateY(240deg) translateZ(69px); }
+        .b-left1  { transform: rotateY(300deg) translateZ(69px); }
+
+        .b-ring {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border: 6px solid #222;
+            border-radius: 50%;
+            left: -30px;
+            box-shadow: 0 0 10px #000;
+        }
+
+        .ring-top { transform: rotateX(90deg) translateZ(60px); }
+        .ring-bottom { transform: rotateX(90deg) translateZ(-60px); }
+
+    </style>
+</head>
+<body>
+    
+    <div class="scene">
+        <div class="lantern">
+            <div class="face front">☸</div>
+            <div class="face back">☸</div>
+            <div class="face right">☸</div>
+            <div class="face left">☸</div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
+
+        <div class="orbit-path">
+            <div class="bucket">
+                <div class="b-face b-front"></div>
+                <div class="b-face b-right1"></div>
+                <div class="b-face b-right2"></div>
+                <div class="b-face b-back"></div>
+                <div class="b-face b-left2"></div>
+                <div class="b-face b-left1"></div>
+                
+                <div class="b-ring ring-top"></div>
+                <div class="b-ring ring-bottom"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
